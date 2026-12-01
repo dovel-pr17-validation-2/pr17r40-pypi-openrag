@@ -69,7 +69,7 @@ jobs:
           severity: CRITICAL,HIGH,MEDIUM,LOW
 
       - name: Upload Trivy Image Scan Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: scan-trivy-image-${{ matrix.image.name }}
           path: trivy-image-${{ matrix.image.name }}.json
@@ -126,7 +126,7 @@ jobs:
           severity: CRITICAL,HIGH,MEDIUM,LOW
 
       - name: Upload OSS Audit Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: scan-oss-results
           path: reports/*.json
@@ -164,7 +164,7 @@ jobs:
           (cd kubernetes/operator && $(go env GOPATH)/bin/gosec -fmt=json -out=../../sast-reports/gosec.json ./... || true)
 
       - name: Upload SAST Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: scan-static-results
           path: sast-reports/*.json
@@ -200,14 +200,14 @@ jobs:
             --csv-output security-reports/security-report.csv
 
       - name: Upload Security Report CSV Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: security-report-csv
           path: security-reports/security-report.csv
           retention-days: 30
 
       - name: Upload Consolidated Security Report Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: security-report-summary
           path: |
